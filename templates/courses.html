@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}
+    {% if selected_grade %}
+        كورسات {{ selected_grade }}
+    {% else %}
+        كل الكورسات
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        {% if selected_grade %}
+            <h1>كورسات {{ selected_grade }}</h1>
+            <a href="{{ url_for('list_courses') }}" class="btn btn-outline-primary mt-3">عرض كل الكورسات</a>
+        {% else %}
+            <h1>جميع الكورسات المتاحة</h1>
+        {% endif %}
+    </div>
+    
+    </div>
+{% endblock %}

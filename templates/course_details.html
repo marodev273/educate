@@ -1,0 +1,39 @@
+{% extends 'admin/model/create.html' %}
+{% block tail %}
+  {{ super() }}
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const teacherSelect = document.querySelector('#teacher');
+      const subjectSelect = document.querySelector('#subject_name');
+
+      function updateSubjects() {
+        const teacherId = teacherSelect.value;
+        if (!teacherId) {
+            subjectSelect.innerHTML = '<option>اختر المدرس أولاً</option>';
+            return;
+        }
+
+        fetch(`/api/teacher_subjects/${teacherId}`)
+          .then(response => response.json())
+          .then(subjects => {
+            subjectSelect.innerHTML = '';
+            if (subjects.length > 0) {
+                subjects.forEach(subject => {
+                    const option = document.createElement('option');
+                    option.value = subject;
+                    option.textContent = subject;
+                    subjectSelect.appendChild(option);
+                });
+            } else {
+                subjectSelect.innerHTML = '<option>هذا المدرس ليس لديه مواد</option>';
+            }
+          });
+      }
+
+      teacherSelect.addEventListener('change', updateSubjects);
+      if (teacherSelect.value) {
+        updateSubjects();
+      }
+    });
+  </script>
+{% endblock %}

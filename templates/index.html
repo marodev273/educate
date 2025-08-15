@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+{% block title %}الرئيسية{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <h1>أفضل شرح للمناهج التعليمية</h1>
+    <p>انضم الآن وابدأ رحلتك نحو التفوق الدراسي مع أفضل المعلمين.</p>
+    <a href="{{ url_for('list_courses') }}" class="cta-btn">تصفح الكورسات</a>
+</section>
+
+<section class="teacher-filter-section">
+    <h2>اختر المدرسين</h2>
+    <div class="curved-line">
+        <svg width="200" height="20" viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 10 10 Q 100 30 190 10" stroke="#3498db" stroke-width="3" fill="transparent" />
+        </svg>
+    </div>
+    <div class="filter-controls">
+        <select name="grade" id="grade-select">
+            <option>الصف الأول الثانوي</option>
+            <option selected>الصف الثاني الثانوي</option>
+            <option>الصف الثالث الثانوي</option>
+        </select>
+        <select name="branch" id="branch-select">
+            </select>
+    </div>
+</section>
+
+<section class="courses-section">
+    <h2>أقسام المنصة</h2>
+    <div class="courses-grid">
+        <div class="course-card">
+            <h3>الصف الأول الثانوي</h3>
+            <p>شرح كامل ومبسط لمناهج الصف الأول الثانوي.</p>
+            <a href="{{ url_for('list_courses', grade='الصف الأول الثانوي') }}">عرض الكورسات</a>
+        </div>
+        <div class="course-card">
+            <h3>الصف الثاني الثانوي</h3>
+            <p>مراجعات نهائية وتدريبات مكثفة لطلاب الصف الثاني.</p>
+            <a href="{{ url_for('list_courses', grade='الصف الثاني الثانوي') }}">عرض الكورسات</a>
+        </div>
+        <div class="course-card">
+            <h3>الصف الثالث الثانوي</h3>
+            <p>تأهيل شامل لامتحانات الثانوية العامة مع أقوى المراجعات.</p>
+            <a href="{{ url_for('list_courses', grade='الصف الثالث الثانوي') }}">عرض الكورسات</a>
+        </div>
+    </div>
+</section>
+
+<section class="suggested-courses-section">
+    <h2>كورساتنا المقترحة</h2>
+    <div class="curved-line">
+        <svg width="200" height="20" viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 10 10 Q 100 30 190 10" stroke="#3498db" stroke-width="3" fill="transparent" />
+        </svg>
+    </div>
+
+    <div class="suggested-courses-grid">
+        {% if latest_courses %}
+            {% for course in latest_courses %}
+            <div class="pro-course-card">
+                <div class="card-image">
+                    <img src="{{ url_for('uploaded_file', filename=course.thumbnail) }}" alt="{{ course.title }}">
+                </div>
+                <div class="card-content">
+                    <h3>{{ course.title }}</h3>
+                    <p class="card-description">{{ course.grade }} - {{ course.branch or '' }}</p>
+                    <a href="{{ url_for('course_details', course_id=course.id) }}" class="enroll-btn">عرض التفاصيل</a>
+                </div>
+                <div class="card-footer">
+                    <span class="footer-item">
+                        {% if course.is_paid %}
+                            {{ course.price }} جنيه
+                        {% else %}
+                            مجاني
+                        {% endif %}
+                    </span>
+                    <span class="footer-item">
+                        +{{ course.enrolled_users|length }} طالب
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: white; grid-column: 1 / -1;">لا توجد كورسات مقترحة حاليًا.</p>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
